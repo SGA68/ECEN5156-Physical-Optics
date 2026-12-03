@@ -1,0 +1,363 @@
+\documentclass{optica-article}
+
+\journal{opticajournal} % for journals or Optica Open
+
+\articletype{Research Article}
+
+\usepackage[version=4]{mhchem}
+\usepackage{lineno}
+% \linenumbers % Turn off line numbering for Optica Open preprint submissions.
+
+\begin{document}
+
+\title{Thermal Blooming of High Power Lasers Due to Atmospheric Absorption}
+
+\author{Samuel Arnold,\authormark{1,2*}}
+
+\address{\authormark{1}JILA, National Institute of Standards and Technology and University of Colorado, Boulder, Boulder, CO 80309, USA\\
+\authormark{2}Department of Chemistry, University of Colorado, Boulder, Boulder, CO 80309, USA}
+
+\email{\authormark{*}samuel.arnold-3@colorado.edu} %% email address is required; see note below about the corresponding author designation
+
+% use {asbstract*} to suppress the copyright line. Copyright information will be added in production
+
+\begin{abstract*} 
+High-power laser systems have been widely used in a variety of different fields and
+applications, from materials processing to glass cleaving to plasma research, and to
+defense applications. However, with sufficiently high powers, the effect of absorption by
+the atmosphere can cause spreading and distortion of the beam power. This effect is
+known as thermal blooming. Different laser wavelengths interact differently with both
+molecular and aerosol components of the atmosphere, so this project will showcase
+different common wavelengths to show how thermal blooming affects
+their propagation in varied atmospheres.
+
+\end{abstract*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%  body  %%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+ The effect of thermal blooming had been noted since the since the 1960's and was primarily focused on stationary CW lasers before the 1970's brought about heavier research into dynamic systems with wind and beam slewing \cite{gebhardt1990twenty}. Many of these early experiments involved liquid cells rather than gas cells due to the low absorption effects of gas in the laboratory environment \cite{johnson1992thermal}. Using liquids such as $\ce{CS2}$ and $\ce{CCl4}$ with low (relative to gases) absorption coefficients arising from high symmetry and lack of a permanent dipole moment, provided a short path analog to long path gas-phase experiments \cite{smith1977high} \cite{gebhardt1971self}. However, gas cells still provided the closest conditions to long-path atmospheric transmission and also allowed experimentation of the thermal effect of propagation even within the cavity of gas lasers \cite{huang2023thermal}. Gas lasers such as $\ce{CO2}$ (10.6 $\mu$m) or hydrogen/deuterium fluoride (HF/DF) (3-5 $\mu$m) are widely used for high-power applications, but require large tanks for the gases and the correct mixture of gases including diluents \cite{zohuri2016directed}. As a result and with the rise of fiber optics technology, solid-state and fiber lasers are currently the most commonly used in directed energy applications \cite{richardson2010high}\cite{sprangle2008incoherent}. These fiber lasers, however, often fall in the 1.06 $\mu$m wavelength region and are subject to increased effects of turbulence \cite{schleijpen2024considerations} and scattering \cite{mcclatchey1972optical}, a consequence of the high wavelength dependence of Rayleigh scattering ($\sigma_m \sim 1/\lambda^4$). 
+
+
+\section{Background into Atmospheric Absorption}
+
+\subsection{Atmospheric Transmission of 10.6 \texorpdfstring{$\mu$}{mu}m and 1.06 \texorpdfstring{$\mu$}{mu}m}
+     The general transmission of a laser through the atmosphere is defined by the Beer-Lambert Law:
+
+        \begin{equation}
+            \centering
+            I = I_{0}(\nu)e^{-\gamma({\nu})L}
+            \label{eq: Beer-Lambert}
+        \end{equation}
+
+    \noindent where the attenuation coefficient, $\gamma_{\nu}$, is described as the sum of the scattering coefficient ($\sigma$) and the absorption coefficient ($k$):
+
+        \begin{equation}
+            \centering
+            \gamma({\nu}) = \sigma({\nu}) + k({\nu})
+        \end{equation}
+
+    \noindent and each coefficient is also comprised of both molecular and aerosol components:
+
+        \begin{equation}
+            \centering
+            \sigma({\nu}) = \sigma_m(\nu) + \sigma_a(\nu)
+        \end{equation}
+
+        \begin{equation}
+            \centering
+            k({\nu}) = k_m(\nu) + k_a(\nu) 
+        \end{equation}
+
+    \noindent The absorption and scattering coefficients of aerosols are usually smoothly dependent on wavelength, while molecular scattering ($\sigma_m$) is defined well by Rayleigh scattering as discussed earlier \cite{mcclatchey1972optical}. The molecular absorption coefficient ($k_m$) is highly frequency dependent and the line shape is both dependent on pressure and temperature through the Boltzmann factor and the partition function, something that will be expanded on later. However, for atmospheric transmission, this means that different layers will need to be accounted for leading to:
+
+        \begin{equation}
+            \centering
+            k_{m_j}(\nu) = \sum_{\text{i}}k_{m_{j,\text{i}}}(\nu)
+        \end{equation}
+
+    \noindent where ($j$) is the selected layer and (i) is a specific absorption line to be summed in the frequency region both occupied by the laser linewidth and nearby it. Applying this to the other coefficients, even if with a lower effect, results in:
+
+        \begin{equation}
+            \centering
+            \gamma_j(\nu) = k_{m_j}(\nu) +\sigma _{m_j}(\nu) + k_{a_j}(\nu) + \sigma_{a_j}(\nu)
+        \end{equation}
+
+    \noindent which returned into Equation \ref{eq: Beer-Lambert} gives:
+
+        \begin{equation}
+            \centering
+            I = I_{0}(\nu)e^{-\sum_{j} \gamma_j({\nu}) L}
+            \label{eq: Beer-Lambert2}
+        \end{equation}
+
+    For comparing the effects of atmospheric attenuation and how it contributes to thermal blooming, the different scattering and absorption coefficients are plotted for 10.6 $\mu$m (Figure \ref{fig: 10.6_attenuation_chart}) and 1.06 $\mu$m (Figure \ref{fig: 1.06_attenuation_chart}) using data from \cite{mcclatchey1972optical}.
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=\linewidth]{Figures/10.6_attenuation_chart.png}
+            \caption{Comparison of Attenuation at $\lambda$ = 10.591 µm for Different Model Atmospheres}
+            \label{fig: 10.6_attenuation_chart}
+        \end{figure}
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=\linewidth]{Figures/1.06_attenuation_chart.png}
+            \caption{Comparison of Attenuation at $\lambda$ = 1.06 µm for Different Model Atmospheres}
+            \label{fig: 1.06_attenuation_chart}
+        \end{figure}
+
+    As seen in Figure \ref{fig: 10.6_attenuation_chart}, the molecular absorption coefficients ($k_m$) are the dominant attenuation factor for the 10.6 $\mu$m wavelength. While in a region of general atmospheric transparency, over long distances, water vapor continuum absorption is the primary driver for the attenuation of 10.6 $\mu$m lasers \cite{roberts1976infrared}. The environments with higher humidity, such as Tropical and Midlatitude Summer, show the higher attenuation at lower altitudes in Figure \ref{fig: 10.6_attenuation_chart}. Interestingly though, the Tropical absorption drops off below all of the ``drier" climates around 17 km with the tropical tropopause being much higher and colder than its midlatitude counterparts \cite{highwood1998tropical}.
+
+    For the 1.06 $\mu$m wavelength, the data in Figure \ref{fig: 1.06_attenuation_chart} indicates that the aerosol attenuation features are the dominant factors in laser propagation. This is especially relevant for the usage of directed energy in the maritime environment \cite{sprangle2006optimum}. Additionally, for the molecular attenuation, $k_m$ was insignificant compared to the scattering component $\sigma_m$, which plays a much larger role at 1.06 $\mu$m due to the $1/\lambda^4$ wavelength dependence for Rayleigh scattering, and is largely environment independent.
+
+\section{Optical Physics of Thermal Blooming}
+
+\subsection{Perturbation of the Refractive Index}
+    To demonstrate how the coefficients lead to the spreading of the beam, the beam must first be expressed using the paraxial approximation of Maxwell's scalar wave equation \cite{fleck1976time}\cite{fleck1977time}:
+
+        \begin{equation}
+            \centering
+            2ik \frac{\partial E}{\partial z} = \nabla_{\perp}^2E + k^2 \left(\frac{n^2}{n_0^2}-1 \right) E
+            \label{eq: MaxwellWave}
+        \end{equation}
+
+    \noindent which rearranged and expressed in the laser complex field $u(R)$ is shown as \cite{gebhardt1990twenty}:
+
+        \begin{equation}
+            \centering
+            \left[ 2ikn(R) \left( \frac{\partial}{\partial z} + \frac{\gamma_j(\nu)}{2}\right) + \nabla_{\perp}^2 + k^2n^2(R)\right] u(R) = 0
+            \label{eq: LaserComplexField}
+        \end{equation}
+
+    \noindent where $k$ is the free-space propagation constant (complex wavenumber) and the refractive index for the absorbing medium is represented by:
+
+        \begin{equation}
+            \centering
+            n(R) = n_0 + n_B
+            \label{eq: SumRefractive}
+        \end{equation}
+
+    \noindent where $n_0$ is the unperturbed refractive index and $n_B$ is the blooming perturbation, which itself is represented by:
+
+        \begin{equation}
+            \centering
+            n_B = \frac{dn}{dT}T_B
+            \label{eq: BloomingRefrac}
+        \end{equation}
+
+    \noindent where $n_B$ changes with $dn/dT = -(n_0-T)/T_0$ and $T_B$ is the temperature increase due to absorption represented by:
+
+        \begin{equation}
+            \centering
+            \rho C_p \left[ \frac{\partial}{\partial t} + \vec{v} \cdot \nabla - \frac{K}{\rho C_p}\nabla^2\right]T_B = k_j(\nu)I
+            \label{eq: EnergyBalance}
+        \end{equation}
+    
+    \noindent This shows that the absorption of the beam, represented by the absorption coefficient ($k_j(\nu)$) and the intensity ($I$), is directly related to the increase in temperature. As more of the beam is absorbed, $T_B$ increases and as a result the $dn/dT$ term in Equation \ref{eq: BloomingRefrac} grows increasingly negative, leading to a lowered refractive index as indicated by Equation \ref{eq: SumRefractive}. As the intensity is highest in the center of a Gaussian beam, the refractive index drops the most in the center. Resulting in the light spreading out to the edge regions of higher refractive index, leading to the blooming effect. Since the absorption term (Equation \ref{eq: EnergyBalance}) is dependent on just the absorption aspect of the attenuation, it is expected that the 10.6 $\mu$m laser, based on the values in Figure \ref{fig: 10.6_attenuation_chart}, to be much more affected by thermal blooming, another reason 1.06 $\mu$m is being increasingly used. However, not all absorption effects were represented in the data found in \cite{mcclatchey1972optical}. As the collision-induced absorption around 1.06 $\mu$m could play a role in the thermal blooming around that wavelength.
+
+
+\subsection{Collision-Induced Absorption of Oxygen}
+    Collision-Induced Absorption (CIA) of gases at high enough density was discovered in 1949 to occur at high pressures for both oxygen and nitrogen \cite{crawford1949infra}. $\ce{O2}$ is a linear molecule with $D_{\infty h}$ symmetry such that it has no permanent electric dipole for IR activity. When a collision occurs between two $\ce{O2}$ molecules, a transient dipole is created that can absorb with different properties from the single molecule \cite{richard2012new}. The collision lifetime is very short ($\approx10^{-13}$s) and results in a very small absorption profile that is detectable only at pressures around 1 atm or higher \cite{banerjee2019collision}.
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.5\linewidth]{Figures/CIADiagram.png}
+            \caption{Diagram of the CIA Absorption and Lifetime for $\ce{O2-O2}$}
+            \label{fig: CIADiagram}
+        \end{figure}
+
+On Earth, with the $\sim21\%$ abundance of $\ce{O_2}$ in the atmosphere, CIA effects have been used to determine properties of aerosols and clouds from remote sensing observations and occur both in the UV, Visible, and IR regions \cite{lauster2025assessment}. For the CIA band around 1.06 $\mu$m, also the wavelength of one of our investigated lasers, the $\ce{O2}$ transition from $\text{X}^3\Sigma_g^-(\nu = 0) \rightarrow \text{a}^1 \Delta_g (\nu = 1)$ at about 1068 nm undergoes spin-orbit coupling of the ground state ($\text{X}^3\Sigma_g^-$) with a $\text{d}^1\Pi_g$ upper state to provide magnetic dipole allowed rovibrational transitions \cite{kayama1967spin}. During a collision, the intermediate complex's overall spin remains conserved with only one $\ce{O2}$ molecule changing its spin state, causing an enhancement of the transition \cite{robinson1967intensity}. 
+    
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.35\linewidth]{Figures/CIA_Transition.png}
+            \caption{Low Energy $\ce{O2}$ Electronic and Vibrational Energy Levels with $\text{X}^3\Sigma_g^-(\nu = 0) \rightarrow \text{a}^1 \Delta_g (\nu = 1)$ Highlighted}
+            \label{fig: CIA_Transition}
+        \end{figure}
+    
+    The combination of these factors provides for a CIA that is abnormally large \cite{chagas2002impact}, warranting an investigation for thermal blooming. The CIA band around 1.06 $\mu$m with its absorption cross-section can be plotted using the HITRAN (High Resolution Transmission) molecular spectroscopic database \cite{richard2012new} using calculated data from \cite{karman2018o2}.
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Figures/CIA_1.06um_plot.png}
+            \caption{Calculated Collision-Induced Absorption Cross-Section $\sim$1.06 $\mu$m \cite{karman2018o2}}
+            \label{fig: CIA_1.06um_plot}
+        \end{figure}
+    
+\section{Oxygen A Band}
+    The Oxygen A band is a spectral band with the $\text{X}^3\Sigma_g^-(\nu = 0) \rightarrow \text{b}^1 \Sigma_g^+ (\nu = 0)$ transition of $\ce{O2}$ that is centered around 762 nm \cite{mulliken1928interpretation}. 
+    
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.5\linewidth]{Figures/A-band_transition.png}
+            \caption{Low Energy $\ce{O2}$ Electronic and Vibrational Energy Levels with $\text{X}^3\Sigma_g^-(\nu = 0) \rightarrow \text{b}^1 \Sigma_g^+ (\nu = 0)$ Highlighted}
+            \label{fig: A-band_transition}
+        \end{figure}
+    
+    This is a magnetic dipole transition and is spin and parity forbidden, but because of the high amount of $\ce{O2}$ in the atmosphere it provides the strongest $\ce{O2}$ spectral band in the infrared where $\ce{O2}$ signals are almost non-existent due to its $D_{\infty h}$ symmetry \cite{wark1965absorption}. Plots of the transmission and absorption spectra are shown in Figures \ref{fig: A-band_transmission} and \ref{fig: A-band_absorption} using the HITRAN HAPI database \cite{kochanov2016hitran} with data sourced from a combination of experimental \cite{brown2000experimental} and computational parameters \cite{galkin1979electronic}\cite{yu2014high}.
+    
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Figures/A-band_transmission.png}
+            \caption{Transmission Spectrum of the Oxygen A-band in Air at 296 K and 1 atm}
+            \label{fig: A-band_transmission}
+        \end{figure}
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Figures/A-band_absorption.png}
+            \caption{Absorption Spectrum of the Oxygen A-band in Air at 296 K and 1 atm}
+            \label{fig: A-band_absorption}
+        \end{figure}
+    
+    The prevalence of $\ce{O2}$ in the atmosphere is defined with well known mixing ratios that coupled with a window region of low spectral interference, i.e. $\ce{H2O}$, provides spectral lines that are ideal for remote sensing \cite{long2010o2}. Remote sensing observatories such as OCO-2 \cite{eldering2017orbiting},  ACE-MAESTRO \cite{nowlan2007measurements}, SAGE III \cite{thomason2003sage}, GOME \cite{chance1997improvement}, and SCIAMACHY \cite{corradini2006aerosol} all utilize the oxygen A band to make atmospheric measurements. However, it's importance is not just for remote sensing, but also for making precise oxygen concentration measurements utilizing TDLAS \cite{chang2023development}, something that can be applied for our use case. While the oxygen A band is a relatively weak forbidden transition, it is magnitudes stronger than the transition occurring with CIA. Utilizing a MPC like a Herriott cell with a tunable diode laser completing multiple passes would allow for high resolution measurements of the A band which could be de-convolved into physical properties of the gas (Figure \ref{fig: Herriott_cell_diagram}). This, however, is dependent on having enough absorption for sufficient line resolution which is a factor of the path length of the system times the spectral absorption coefficient. 
+
+
+\section{Calculating the Spectral Absorption Coefficient}
+    As mentioned previously when discussing transmission of a laser through the atmosphere, the Beer-Lambert Law (Equation \ref{eq: Beer-Lambert}) can be used to determine the change in laser intensity with respect to some absorption coefficient. In order to isolate the effect of CIA on the high power beam, the scattering term is assumed to be negligible in the controlled environment as well as any absorption due to aerosols for both the HPLs and the analytical diode laser. This leads to a simplified equation of:
+
+        \begin{equation}
+            I = I_0(\nu)e^{-k_m(\nu)L}
+            \label{eq: SimpBeerLambert}
+        \end{equation}
+
+    \noindent CIA undergoes a different mechanism defining its absorption, so the spectral absorption coefficient calculated here will be for the Oxygen A band transitions that the analytical diode laser could interact with. Calculating the value of the spectral absorption coefficient, since it is frequency dependent, is a complicated affair due to the many factors involved. Generally a combination of precision experiments coupled with calculations provides molecular databases like HITRAN the values for calculating the absorption coefficient. For the sake of general understanding, a brief explanation into a simplified model is expanded on below. The spectral absorption coefficient can be represented by:
+
+        \begin{equation}
+            k_m(\nu) = \left[ \frac{\pi e^2}{m_ec}   \right]\left(  \frac{P_a}{k_BT} \right)\frac{N_{(n,v,\Sigma,J,\Lambda)''}}{N_a} f_{J''J'} \phi(\nu_0)
+            \label{eq: SpecAbsCoef}
+        \end{equation}
+
+    \noindent The first bracketed term is the result of integrating the absorption cross-section, a solution to the equations of motion for an electron oscillating due to an electromagnetic wave. Following that with the term in the parenthesis is the partial pressure of the absorber, $P_a$. The next term is the Boltzmann fraction and is broken up into electronic, vibration, and rotation fractions.
+
+        \begin{equation}
+            \frac{N_{(n,v,\Sigma, J, \Lambda)''}}{N_a} = \frac{(2S+1)e^{-T_e(n)/k_BT}}{Q_e} \frac{e^{-hcG(v)/k_BT}}{Q_v} \frac{e^{-hcF(J)/k_BT}}{Q_r}
+        \end{equation}
+
+    \noindent The Boltzmann fraction is representative of the proportion of species that are in different states, specifically how many are in the lower energy state to be able to be excited. The denominator has the partition functions of each state, while the numerator includes the energy of the different states, which with the Born-Oppenheimer approximation can be written separately from each other. The total energy can be written as:
+
+        \begin{equation}
+            E(n,v,J) = T_e(n) + G(v) + F(J)
+        \end{equation}
+
+    \noindent where $T_e(n)$ represents the electronic energy, $G(v)$ the vibrational, and $F(J)$ the rotational. The electronic energy for a diatomic molecule can be represented by:
+
+        \begin{equation}
+            T_e = T_0 + A \Lambda \Sigma
+        \end{equation}
+
+    \noindent where $T_0$ is the base energy and $A$ is the spin-orbit coupling constant. The values for $T_e$ for the transition can be found in tables from books like Herzberg \cite{herzberg2013molecular}. Also found in the same books, the constants for the vibrational energy term, which is representative of an anharmonic oscillator:
+
+        \begin{equation}
+            G(v) = \omega_e \left(v+\frac{1}{2} \right) - \omega_e x_e \left(v+ \frac{1}{2} \right)^2
+        \end{equation}
+
+    \noindent Finally for the rotational energy, the general equation for a rigid rotor molecule with centrifugal distortion is:
+
+        \begin{equation}
+            F(J) = BJ(J+1) - DJ^2(J+1)^2
+        \end{equation}
+
+    \noindent As seen with the three energies, they are all dependent on the associated quantum numbers and vary broadly for different molecules. The next term in Equation \ref{eq: SpecAbsCoef} is the absorption oscillator strength for the rovibronic transition:
+
+        \begin{equation}
+            f_{(n'', v'', \Sigma'', J'', \Lambda''),(n', v', \Sigma', J', \Lambda')} = f_{n'',n'}q_{v'',v'}\frac{S_{J''J'}}{2J''+1}
+        \end{equation}
+
+    \noindent which is composed of the electronic oscillator strength ($f_{n'',n'}$), the Franck-Condon factor for vibrational overlap ($q_{v'',v'}$), and the Hönl-London factor for rotational line strength ($S_{J''J'}$). All three factors determine the intensity of the overall rovibronic state. Arriving at the last term in Equation \ref{eq: SpecAbsCoef}, the lineshape factor determines, well, the shape of the transition's spectral line.
+
+        \begin{equation}
+            \phi_V(\nu) = \phi_D(\nu_0)V(a,w)
+            \label{eq: VoigtSimple}
+        \end{equation}
+
+    \noindent The $V(a,w)$ term represents the Voigt function and is the result of the convolution of the two dominant broadening effects in lineshapes, collision and Doppler broadening. Collision broadening increases the width of the line by reducing the lifetime of excited states through collisions and perturbations of the oscillating dipole. It is a type of homogeneous broadening as it effects each component molecule evenly. Like the natural broadening of the line, it is a Lorentzian function and is defined by:
+
+        \begin{equation}
+            \phi(\nu)_C = \frac{1}{\pi} \frac{\Delta \nu_C /2}{\pi(\nu - \nu_0)^2 + (\Delta \nu_C /2)^2}
+        \end{equation}
+
+    \noindent where $\Delta \nu_C$ is the FWHM of the function and is defined by:
+
+        \begin{equation}
+            \Delta \nu_C = \sum_A \chi_A \sigma_{AB}^2 \sqrt{\frac{8}{\pi \mu_{AB}k_BT}}P
+        \end{equation}
+
+    \noindent which can be simplified into 
+
+        \begin{equation}
+            \Delta \nu_C = \sum_{A} {\chi_A 2 \gamma_A}
+        \end{equation}
+
+    \noindent with $2\gamma_A$ being the collisional FWHM per atmospheric pressure, a value that HITRAN gives for its line intensities in different gases. For the broadening term that is temperature dependent, Doppler broadening, the a result of the various velocities of the molecules has a distribution given by:
+
+        \begin{equation}
+            \phi(\nu)_D = \frac{2\sqrt{\ln2}}{\sqrt{\pi}\Delta\nu_D} e^{-\left[ \frac{2\sqrt{\ln 2}}{\Delta\nu_D}(\nu -\nu_0)\right]^2}
+        \end{equation}
+
+    \noindent The FWHM for Doppler broadening is:
+
+        \begin{equation}
+            \Delta \nu_D = 2\sqrt{\frac{2k_BT \ln2}{mc^2}}\nu_0
+        \end{equation}
+
+    \noindent showing both the temperature dependence, but also the mass dependency. The mass of the molecule being a factor in the equation results in inhomogeneous broadening that affects different species in the mixture differently based on their molecular weight. To get the Voigt shape described above, a convolution of the two broadened lineshapes is done:
+
+        \begin{equation}
+            \phi_V(\nu) = \phi_D(\nu) * \phi_C(\nu) = \int_{\infty}^{\infty} \phi_D(u) \phi_C(\nu-u) du
+        \end{equation}
+
+        \begin{equation}
+            \phi_V(\nu) = \int_{\infty}^{\infty} \left[  \frac{1}{\pi} \frac{\Delta \nu_C /2}{\pi(\nu - \nu_0 -\delta)^2 + (\Delta \nu_C /2)^2}\right] \left[ \frac{2\sqrt{\ln2}}{\sqrt{\pi}\Delta\nu_D} e^{-(2\sqrt{\ln 2} \delta / {\Delta\nu_D} )^2} \right] d \delta
+        \end{equation}
+
+        \begin{equation}
+            \phi_V(\nu) = \frac{2\sqrt{\ln2}}{\sqrt{\pi}\Delta\nu_D}  \left( \frac{a}{\pi}\int_{\infty}^{\infty} \frac{e^{-y^2}}{a^2 + (w-y)^2} dy \right)
+        \end{equation}
+
+    \noindent where the preceding term is the Doppler broadened lineshape at the center frequency $\phi_D(\nu_0)$, and the term in the parenthesis is the Voigt function, $V(a,w)$. This results in the lineshape found in Equation \ref{eq: VoigtSimple}. Since the function is dependent on both temperature and pressure, different conditions could lead to different measured results. Utilizing the HITRAN HAPI molecular database and interface \cite{kochanov2016hitran}, spectral absorption coefficients can be determined for the Oxygen A band at different temperatures and pressures (Figures \ref{fig: HITRAN_var_temp} and \ref{fig: HITRAN_var_press}).
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Figures/HITRAN_var_temp.png}
+            \caption{HITRAN Oxygen A Band at Variable Temperatures from 296-600 K with TDL Bounds Highlighted}
+            \label{fig: HITRAN_var_temp}
+        \end{figure}
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Figures/HITRAN_var_press.png}
+            \caption{HITRAN Oxygen A Band at Variable Pressures from 1-4 atm with TDL Bounds Highlighted}
+            \label{fig: HITRAN_var_press}
+        \end{figure}
+
+    \noindent In Figure \ref{fig: HITRAN_var_temp}, the thermal broadening due to the Doppler broadening is clearly shown with a decrease in the line intensity as the temperatures increase. On the contrary, Figure \ref{fig: HITRAN_var_press} shows that the pressure broadening from collisional broadening does not decrease absorption nor increase the maximum height, but spreads the integrated absorbance to the wings. This gives more areas for signal to be received, but with closely spaced lines causes mixing and the resolution to decrease. For our use case in the lab environment, our Herriott cell will be kept at atmospheric pressure and insulated to stay around room temperature. As a result, our absorption coefficient will be defined as shown in Figure \ref{fig: HITRAN_spec_coeff}.
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Figures/HITRAN_spec_coeff.png}
+            \caption{HITRAN Oxygen A Band Spectral Absorption Coefficient for Selected Lab Environment}
+            \label{fig: HITRAN_spec_coeff}
+        \end{figure}
+
+    \noindent For the purpose of the optical design outlined in the following chapter, a spectral absorption coefficient value of $k_m(\nu) = 0.0012$ cm$^{-1}$ will be used. Slightly below the max absorption strength of the P(7) line to account for slight deviations in temperature and pressure bringing it down. For the proposed Herriott cell, the TDL will be utilizing the P(7) line's broadening due to the increased temperature by HPL propagation, via a Voigt profile, to measure the temperature of the gas using \cite{naumova2006determining}:
+
+        \begin{equation}
+            T = \frac{(\Delta\nu_D/2)^2}{\nu_0^2}\frac{c^2\mu}{2k_B\ln2}
+        \end{equation}
+
+    \noindent where $\mu$ is the molecular weight and $c$ is the speed of light. As the HPL beam propagates through the cell, the Doppler FWHM ($\Delta\nu_D$) is expected to increase around the center frequency ($\nu_0$), causing an increase in the measured temperature. 
+
+\section{Code Discussion}
+
+
+\section{Conclusion and Improvements}
+
+
+
+%%%%%%%%%% If using BibTeX:
+\bibliography{sample}
+
+
+
+\end{document}
