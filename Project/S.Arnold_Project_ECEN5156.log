@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  2 DEC 2026 22:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  3 DEC 2026 21:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**c:/Users/Samuel/Documents/GitHub/ECEN5156-Physical-Optics/Project/Optica-template.tex
-(c:/Users/Samuel/Documents/GitHub/ECEN5156-Physical-Optics/Project/Optica-template.tex
+**c:/Users/Samuel/Documents/GitHub/ECEN5156-Physical-Optics/Project/S.Arnold_Project_ECEN5156.tex
+(c:/Users/Samuel/Documents/GitHub/ECEN5156-Physical-Optics/Project/S.Arnold_Project_ECEN5156.tex
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-16>
 (./optica-article.cls
@@ -747,8 +747,8 @@ File: t1ntxtlf.fd 2021/05/24 v1.1 font definition file for T1/ntx/tlf
 )
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 11.
- (./Optica-template.aux)
-\openout1 = `Optica-template.aux'.
+ (./S.Arnold_Project_ECEN5156.aux)
+\openout1 = `S.Arnold_Project_ECEN5156.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 11.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line 11.
@@ -1129,132 +1129,86 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 43.
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <10> not available
 (Font)              Font shape `T1/phv/m/sl' tried instead on input line 43.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 10.0pt on input line 47.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 7.3pt on input line 47.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 5.5pt on input line 47.
  [1
 
 {c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
+<Figures/A-band_absorption.png, id=48, 1110.0672pt x 544.9158pt>
+File: Figures/A-band_absorption.png Graphic file (type png)
+<use Figures/A-band_absorption.png>
+Package pdftex.def Info: Figures/A-band_absorption.png  used on input line 79.
+(pdftex.def)             Requested size: 379.41753pt x 186.25005pt.
+ [2 <./Figures/A-band_absorption.png>]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 7.3pt on input line 75.
+(Font)              scaled to size 7.3pt on input line 116.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 5.5pt on input line 75.
-<Figures/10.6_attenuation_chart.png, id=49, 1110.0672pt x 614.295pt>
+(Font)              scaled to size 5.5pt on input line 116.
+<Figures/10.6_attenuation_chart.png, id=70, 1110.0672pt x 614.295pt>
 File: Figures/10.6_attenuation_chart.png Graphic file (type png)
 <use Figures/10.6_attenuation_chart.png>
-Package pdftex.def Info: Figures/10.6_attenuation_chart.png  used on input line 97.
+Package pdftex.def Info: Figures/10.6_attenuation_chart.png  used on input line 138.
 (pdftex.def)             Requested size: 379.41753pt x 209.9636pt.
-LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 98.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 9.0pt on input line 139.
+LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 139.
  (c:/texlive/2026/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
 )
 LaTeX Info: Symbol \textmu not provided by
             font family ntxtlf in TS1 encoding.
-            Default family used instead on input line 98.
+            Default family used instead on input line 139.
  (c:/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
 LaTeX Info: Symbol \textmu not provided by
             font family ntxtlf in TS1 encoding.
-            Default family used instead on input line 98.
-<Figures/1.06_attenuation_chart.png, id=51, 1110.0672pt x 614.295pt>
+            Default family used instead on input line 139.
+<Figures/1.06_attenuation_chart.png, id=71, 1110.0672pt x 614.295pt>
 File: Figures/1.06_attenuation_chart.png Graphic file (type png)
 <use Figures/1.06_attenuation_chart.png>
-Package pdftex.def Info: Figures/1.06_attenuation_chart.png  used on input line 104.
+Package pdftex.def Info: Figures/1.06_attenuation_chart.png  used on input line 145.
 (pdftex.def)             Requested size: 379.41753pt x 209.9636pt.
 LaTeX Info: Symbol \textmu not provided by
             font family ntxtlf in TS1 encoding.
-            Default family used instead on input line 105.
+            Default family used instead on input line 146.
 LaTeX Info: Symbol \textmu not provided by
             font family ntxtlf in TS1 encoding.
-            Default family used instead on input line 105.
- [2{c:/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./Figures/10.6_attenuation_chart.png>] [3 <./Figures/1.06_attenuation_chart.png>]
-<Figures/CIADiagram.png, id=98, 397.9668pt x 315.579pt>
-File: Figures/CIADiagram.png Graphic file (type png)
-<use Figures/CIADiagram.png>
-Package pdftex.def Info: Figures/CIADiagram.png  used on input line 164.
-(pdftex.def)             Requested size: 189.70876pt x 150.43608pt.
-<Figures/CIA_Transition.png, id=102, 487.06969pt x 484.05844pt>
-File: Figures/CIA_Transition.png Graphic file (type png)
-<use Figures/CIA_Transition.png>
-Package pdftex.def Info: Figures/CIA_Transition.png  used on input line 173.
-(pdftex.def)             Requested size: 132.79845pt x 131.97531pt.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.6pt on input line 174.
- [4 <./Figures/CIADiagram.png>]
-<Figures/CIA_1.06um_plot.png, id=120, 1110.0672pt x 614.295pt>
-File: Figures/CIA_1.06um_plot.png Graphic file (type png)
-<use Figures/CIA_1.06um_plot.png>
-Package pdftex.def Info: Figures/CIA_1.06um_plot.png  used on input line 182.
-(pdftex.def)             Requested size: 284.56314pt x 157.47269pt.
-<Figures/A-band_transition.png, id=124, 574.39594pt x 523.9575pt>
-File: Figures/A-band_transition.png Graphic file (type png)
-<use Figures/A-band_transition.png>
-Package pdftex.def Info: Figures/A-band_transition.png  used on input line 192.
-(pdftex.def)             Requested size: 189.70876pt x 173.05042pt.
-<Figures/A-band_transmission.png, id=132, 1110.0672pt x 544.9158pt>
-File: Figures/A-band_transmission.png Graphic file (type png)
-<use Figures/A-band_transmission.png>
-Package pdftex.def Info: Figures/A-band_transmission.png  used on input line 201.
-(pdftex.def)             Requested size: 284.56314pt x 139.68753pt.
-<Figures/A-band_absorption.png, id=133, 1110.0672pt x 544.9158pt>
-File: Figures/A-band_absorption.png Graphic file (type png)
-<use Figures/A-band_absorption.png>
-Package pdftex.def Info: Figures/A-band_absorption.png  used on input line 208.
-(pdftex.def)             Requested size: 284.56314pt x 139.68753pt.
+            Default family used instead on input line 146.
+ [3{c:/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <./Figures/10.6_attenuation_chart.png>] [4 <./Figures/1.06_attenuation_chart.png>] [5]
 
-
-LaTeX Warning: Reference `fig: Herriott_cell_diagram' on page 5 undefined on input line 213.
-
-[5 <./Figures/CIA_Transition.png> <./Figures/CIA_1.06um_plot.png>] [6 <./Figures/A-band_transition.png> <./Figures/A-band_transmission.png> <./Figures/A-band_absorption.png>] [7] [8]
-<Figures/HITRAN_var_temp.png, id=211, 1110.0672pt x 614.295pt>
-File: Figures/HITRAN_var_temp.png Graphic file (type png)
-<use Figures/HITRAN_var_temp.png>
-Package pdftex.def Info: Figures/HITRAN_var_temp.png  used on input line 322.
-(pdftex.def)             Requested size: 284.56314pt x 157.47269pt.
-<Figures/HITRAN_var_press.png, id=212, 1110.0672pt x 614.295pt>
-File: Figures/HITRAN_var_press.png Graphic file (type png)
-<use Figures/HITRAN_var_press.png>
-Package pdftex.def Info: Figures/HITRAN_var_press.png  used on input line 329.
-(pdftex.def)             Requested size: 284.56314pt x 157.47269pt.
-<Figures/HITRAN_spec_coeff.png, id=216, 1110.0672pt x 614.295pt>
-File: Figures/HITRAN_spec_coeff.png Graphic file (type png)
-<use Figures/HITRAN_spec_coeff.png>
-Package pdftex.def Info: Figures/HITRAN_spec_coeff.png  used on input line 338.
-(pdftex.def)             Requested size: 284.56314pt x 157.47269pt.
- [9 <./Figures/HITRAN_var_temp.png>]
-
-(./Optica-template.bbl
+(./S.Arnold_Project_ECEN5156.bbl
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 8.0pt on input line 8.
- [10 <./Figures/HITRAN_var_press.png> <./Figures/HITRAN_spec_coeff.png>]
-LaTeX Info: Symbol \textleftarrow not provided by
-            font family ntxtlf in TS1 encoding.
-            Default family used instead on input line 56.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.0pt on input line 89.
- [11]) [12] 
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 8.0pt on input line 38.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 6.0pt on input line 38.
+) [6] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
-(./Optica-template.aux)
+(./S.Arnold_Project_ECEN5156.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2020/03/25>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
  ) 
 Here is how much of TeX's memory you used:
- 31855 strings out of 466912
- 649503 string characters out of 5406115
- 950183 words of memory out of 5000000
- 60585 multiletter control sequences out of 15000+600000
- 793455 words of font info for 351 fonts, out of 8000000 for 9000
+ 31516 strings out of 466912
+ 641489 string characters out of 5406115
+ 942268 words of memory out of 5000000
+ 60367 multiletter control sequences out of 15000+600000
+ 781089 words of font info for 308 fonts, out of 8000000 for 9000
  1201 hyphenation exceptions out of 8191
- 89i,11n,131p,1842b,801s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsys.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on Optica-template.pdf (12 pages, 1423903 bytes).
+ 89i,7n,131p,1852b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsys.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmr.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on S.Arnold_Project_ECEN5156.pdf (6 pages, 553878 bytes).
 PDF statistics:
- 334 PDF objects out of 1000 (max. 8388607)
- 267 compressed objects within 3 object streams
- 103 named destinations out of 1000 (max. 500000)
- 76344 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 206 PDF objects out of 1000 (max. 8388607)
+ 164 compressed objects within 2 object streams
+ 56 named destinations out of 1000 (max. 500000)
+ 74256 words of extra memory for PDF output out of 74296 (max. 10000000)
 

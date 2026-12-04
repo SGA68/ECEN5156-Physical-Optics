@@ -1,0 +1,239 @@
+\documentclass{optica-article}
+
+\journal{opticajournal} % for journals or Optica Open
+
+\articletype{Research Article}
+
+\usepackage[version=4]{mhchem}
+\usepackage{lineno}
+% \linenumbers % Turn off line numbering for Optica Open preprint submissions.
+
+\begin{document}
+
+\title{Thermal Blooming of High Power Lasers Due to Atmospheric Absorption}
+
+\author{Samuel Arnold,\authormark{1,2*}}
+
+\address{\authormark{1}JILA, National Institute of Standards and Technology and University of Colorado, Boulder, Boulder, CO 80309, USA\\
+\authormark{2}Department of Chemistry, University of Colorado, Boulder, Boulder, CO 80309, USA}
+
+\email{\authormark{*}samuel.arnold-3@colorado.edu} %% email address is required; see note below about the corresponding author designation
+
+% use {asbstract*} to suppress the copyright line. Copyright information will be added in production
+
+\begin{abstract*} 
+High-power laser systems have been widely used in a variety of different fields and
+applications, from materials processing to glass cleaving to plasma research, and to
+defense applications. However, with sufficiently high powers, the effect of absorption by
+the atmosphere can cause spreading and distortion of the beam power. This effect is
+known as thermal blooming. Different laser wavelengths interact differently with both
+molecular and aerosol components of the atmosphere, so this project will showcase
+different common wavelengths to show how thermal blooming affects
+their propagation in varied atmospheres.
+
+\end{abstract*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%  body  %%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+ The effect of thermal blooming had been noted since the since the 1960's and was primarily focused on stationary CW lasers before the 1970's brought about heavier research into dynamic systems with wind and beam slewing \cite{gebhardt1990twenty}. Many of these early experiments involved liquid cells rather than gas cells due to the low absorption effects of gas in the laboratory environment \cite{johnson1992thermal}. Using liquids such as $\ce{CS2}$ and $\ce{CCl4}$ with low (relative to gases) absorption coefficients arising from high symmetry and lack of a permanent dipole moment, provided a short path analog to long path gas-phase experiments \cite{smith1977high} \cite{gebhardt1971self}. However, gas cells still provided the closest conditions to long-path atmospheric transmission and also allowed experimentation of the thermal effect of propagation even within the cavity of gas lasers \cite{huang2023thermal}. Gas lasers such as $\ce{CO2}$ (10.6 $\mu$m) or hydrogen/deuterium fluoride (HF/DF) (3-5 $\mu$m) are widely used for high-power applications, but require large tanks for the gases and the correct mixture of gases including diluents \cite{zohuri2016directed}. As a result and with the rise of fiber optics technology, solid-state and fiber lasers are currently the most commonly used in directed energy applications \cite{richardson2010high}\cite{sprangle2008incoherent}. These fiber lasers, however, often fall in the 1.06 $\mu$m wavelength region and are subject to increased effects of turbulence \cite{schleijpen2024considerations} and scattering \cite{mcclatchey1972optical}, a consequence of the high wavelength dependence of Rayleigh scattering ($\sigma_m \sim 1/\lambda^4$). 
+
+
+\section{Background into Atmospheric Absorption}
+
+\subsection{Attenuation Coefficient}
+    To understand why the lasers get distorted in the atmosphere we must begin with the wave equation in a dispersive medium:
+
+        \begin{equation}
+            \nabla^2 \tilde{\mathbf{E}} = \tilde{\epsilon}\mu_0 \frac{\partial^2\tilde{\mathbf{E}}}{\partial t^2}
+        \end{equation}
+
+    \noindent With the plane wave solution given by:
+
+        \begin{equation}
+            \tilde{\mathbf{E}}(z,t) = \tilde{\mathbf{E}}_0 e^{i(\tilde{k}z-\omega t)}
+            \label{eq: ComplexPW}
+        \end{equation}
+
+    \noindent With the complex wave number being defined as:
+
+        \begin{equation}
+            \tilde{k} = k + i\kappa
+        \end{equation}
+
+    \noindent This can be resubstituted back into Equation \ref{eq: ComplexPW} to get:
+
+        \begin{equation}
+            \tilde{\mathbf{E}}(z,t) = \tilde{\mathbf{E}}_0 e^{-\kappa z}e^{i(kz-\omega t)}
+        \end{equation}
+
+    \noindent When squared to get intensity the exponential with $\kappa$ becomes $e^{-2\kappa z}$ such that we can define the attenuation coefficient as:
+
+        \begin{equation}
+            \gamma = 2\kappa \approx \frac{Nq^2\omega^2}{m\epsilon_0 c} \sum_{j} \frac{f_j \alpha_j}{(\omega_j^2 - \omega^2) + \alpha_j^2 \omega^2}
+        \end{equation}
+
+    \noindent This results in absorption features at resonance points that are defined by the oscillator strength, $f_j$, and the damping coefficient from the damped harmonic oscillator, $\alpha_j$. As an example of what this looks when applied to a gas, the Oxygen A-band is shown in Figure \ref{fig: A-band_absorption} plotted and calculated using data from the HITRAN HAPI database \cite{kochanov2016hitran}.
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=\linewidth]{Figures/A-band_absorption.png}
+            \caption{Absorption Spectrum of the Oxygen A-band in Air at 296 K and 1 atm}
+            \label{fig: A-band_absorption}
+        \end{figure}
+
+\subsection{Atmospheric Transmission of 10.6 \texorpdfstring{$\mu$}{mu}m and 1.06 \texorpdfstring{$\mu$}{mu}m}
+     The general transmission of a laser through the atmosphere is defined by the Beer-Lambert Law:
+
+        \begin{equation}
+            \centering
+            I = I_{0}(\nu)e^{-\gamma({\nu})L}
+            \label{eq: Beer-Lambert}
+        \end{equation}
+
+    \noindent where the attenuation coefficient ($\gamma_{\nu}$), broadly defined above, is now described as the sum of the scattering coefficient ($\sigma$) and the absorption coefficient ($k$):
+
+        \begin{equation}
+            \centering
+            \gamma({\nu}) = \sigma({\nu}) + k({\nu})
+        \end{equation}
+
+    \noindent and each coefficient is also comprised of both molecular and aerosol components:
+
+        \begin{equation}
+            \centering
+            \sigma({\nu}) = \sigma_m(\nu) + \sigma_a(\nu)
+        \end{equation}
+
+        \begin{equation}
+            \centering
+            k({\nu}) = k_m(\nu) + k_a(\nu) 
+        \end{equation}
+
+    \noindent The absorption and scattering coefficients of aerosols are usually smoothly dependent on wavelength, while molecular scattering ($\sigma_m$) is defined well by Rayleigh scattering as discussed earlier \cite{mcclatchey1972optical}. The molecular absorption coefficient ($k_m$) is highly frequency dependent and the line shape is both dependent on pressure and temperature through the Boltzmann factor and the partition function, something that will be expanded on later. However, for atmospheric transmission, this means that different layers will need to be accounted for leading to:
+
+        \begin{equation}
+            \centering
+            k_{m_j}(\nu) = \sum_{\text{i}}k_{m_{j,\text{i}}}(\nu)
+        \end{equation}
+
+    \noindent where ($j$) is the selected layer and (i) is a specific absorption line to be summed in the frequency region both occupied by the laser linewidth and nearby it. Applying this to the other coefficients, even if with a lower effect, results in:
+
+        \begin{equation}
+            \centering
+            \gamma_j(\nu) = k_{m_j}(\nu) +\sigma _{m_j}(\nu) + k_{a_j}(\nu) + \sigma_{a_j}(\nu)
+        \end{equation}
+
+    \noindent which returned into Equation \ref{eq: Beer-Lambert} gives:
+
+        \begin{equation}
+            \centering
+            I = I_{0}(\nu)e^{-\sum_{j} \gamma_j({\nu}) L}
+            \label{eq: Beer-Lambert2}
+        \end{equation}
+
+    For comparing the effects of atmospheric attenuation and how it contributes to thermal blooming, the different scattering and absorption coefficients are plotted for 10.6 $\mu$m (Figure \ref{fig: 10.6_attenuation_chart}) and 1.06 $\mu$m (Figure \ref{fig: 1.06_attenuation_chart}) using data from \cite{mcclatchey1972optical}.
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=\linewidth]{Figures/10.6_attenuation_chart.png}
+            \caption{Comparison of Attenuation at $\lambda$ = 10.591 µm for Different Model Atmospheres}
+            \label{fig: 10.6_attenuation_chart}
+        \end{figure}
+
+        \begin{figure} [!ht]
+            \centering
+            \includegraphics[width=\linewidth]{Figures/1.06_attenuation_chart.png}
+            \caption{Comparison of Attenuation at $\lambda$ = 1.06 µm for Different Model Atmospheres}
+            \label{fig: 1.06_attenuation_chart}
+        \end{figure}
+
+    As seen in Figure \ref{fig: 10.6_attenuation_chart}, the molecular absorption coefficients ($k_m$) are the dominant attenuation factor for the 10.6 $\mu$m wavelength. While in a region of general atmospheric transparency, over long distances, water vapor continuum absorption is the primary driver for the attenuation of 10.6 $\mu$m lasers \cite{roberts1976infrared}. The environments with higher humidity, such as Tropical and Midlatitude Summer, show the higher attenuation at lower altitudes in Figure \ref{fig: 10.6_attenuation_chart}. Interestingly though, the Tropical absorption drops off below all of the ``drier" climates around 17 km with the tropical tropopause being much higher and colder than its midlatitude counterparts \cite{highwood1998tropical}.
+
+    For the 1.06 $\mu$m wavelength, the data in Figure \ref{fig: 1.06_attenuation_chart} indicates that the aerosol attenuation features are the dominant factors in laser propagation. This is especially relevant for the usage of directed energy in the maritime environment \cite{sprangle2006optimum}. Additionally, for the molecular attenuation, $k_m$ was insignificant compared to the scattering component $\sigma_m$, which plays a much larger role at 1.06 $\mu$m due to the $1/\lambda^4$ wavelength dependence for Rayleigh scattering, and is largely environment independent.
+
+
+\section{Calculating the Spectral Absorption Coefficient}
+    Calculating the value of the spectral absorption coefficient, since it is frequency dependent, is a complicated affair due to the many factors involved. Generally a combination of precision experiments coupled with calculations provides molecular databases like HITRAN the values for calculating the absorption coefficient. For the sake of general understanding, a brief explanation into a simplified model is expanded on below. The spectral absorption coefficient can be represented by:
+
+        \begin{equation}
+            k_m(\nu) = \left[ \frac{\pi e^2}{m_ec}   \right]\left(  \frac{P_a}{k_BT} \right)\frac{N_{(n,v,\Sigma,J,\Lambda)''}}{N_a} f_{J''J'} \phi(\nu_0)
+            \label{eq: SpecAbsCoef}
+        \end{equation}
+
+    \noindent The first bracketed term is the result of integrating the absorption cross-section, a solution to the equations of motion for an electron oscillating due to an electromagnetic wave. Following that with the term in the parenthesis is the partial pressure of the absorber, $P_a$. The next term is the Boltzmann fraction and is broken up into electronic, vibration, and rotation fractions.
+
+        \begin{equation}
+            \frac{N_{(n,v,\Sigma, J, \Lambda)''}}{N_a} = \frac{(2S+1)e^{-T_e(n)/k_BT}}{Q_e} \frac{e^{-hcG(v)/k_BT}}{Q_v} \frac{e^{-hcF(J)/k_BT}}{Q_r}
+        \end{equation}
+
+    \noindent The next term in Equation \ref{eq: SpecAbsCoef} is the absorption oscillator strength for the rovibronic transition:
+
+        \begin{equation}
+            f_{(n'', v'', \Sigma'', J'', \Lambda''),(n', v', \Sigma', J', \Lambda')} = f_{n'',n'}q_{v'',v'}\frac{S_{J''J'}}{2J''+1}
+        \end{equation}
+
+    \noindent which is composed of the electronic oscillator strength ($f_{n'',n'}$), the Franck-Condon factor for vibrational overlap ($q_{v'',v'}$), and the Hönl-London factor for rotational line strength ($S_{J''J'}$). All three factors determine the intensity of the overall rovibronic state. Arriving at the last term in Equation \ref{eq: SpecAbsCoef}, the lineshape factor determines, well, the shape of the transition's spectral line.
+
+\section{Optical Physics of Thermal Blooming}
+
+\subsection{Perturbation of the Refractive Index}
+    To demonstrate how the coefficients lead to the spreading of the beam, the beam must first be expressed using the paraxial approximation of Maxwell's scalar wave equation \cite{fleck1976time}\cite{fleck1977time}:
+
+        \begin{equation}
+            \centering
+            2ik \frac{\partial E}{\partial z} = \nabla_{\perp}^2E + k^2 \left(\frac{n^2}{n_0^2}-1 \right) E
+            \label{eq: MaxwellWave}
+        \end{equation}
+
+    \noindent which rearranged and expressed in the laser complex field $u(R)$ is shown as \cite{gebhardt1990twenty}:
+
+        \begin{equation}
+            \centering
+            \left[ 2ikn(R) \left( \frac{\partial}{\partial z} + \frac{\gamma_j(\nu)}{2}\right) + \nabla_{\perp}^2 + k^2n^2(R)\right] u(R) = 0
+            \label{eq: LaserComplexField}
+        \end{equation}
+
+    \noindent where $k$ is the free-space propagation constant (complex wavenumber) and the refractive index for the absorbing medium is represented by:
+
+        \begin{equation}
+            \centering
+            n(R) = n_0 + n_B
+            \label{eq: SumRefractive}
+        \end{equation}
+
+    \noindent where $n_0$ is the unperturbed refractive index and $n_B$ is the blooming perturbation, which itself is represented by:
+
+        \begin{equation}
+            \centering
+            n_B = \frac{dn}{dT}T_B
+            \label{eq: BloomingRefrac}
+        \end{equation}
+
+    \noindent where $n_B$ changes with $dn/dT = -(n_0-T)/T_0$ and $T_B$ is the temperature increase due to absorption represented by:
+
+        \begin{equation}
+            \centering
+            \rho C_p \left[ \frac{\partial}{\partial t} + \vec{v} \cdot \nabla - \frac{K}{\rho C_p}\nabla^2\right]T_B = k_j(\nu)I
+            \label{eq: EnergyBalance}
+        \end{equation}
+    
+    \noindent This shows that the absorption of the beam, represented by the absorption coefficient ($k_j(\nu)$) and the intensity ($I$), is directly related to the increase in temperature. As more of the beam is absorbed, $T_B$ increases and as a result the $dn/dT$ term in Equation \ref{eq: BloomingRefrac} grows increasingly negative, leading to a lowered refractive index as indicated by Equation \ref{eq: SumRefractive}. As the intensity is highest in the center of a Gaussian beam, the refractive index drops the most in the center. Resulting in the light spreading out to the edge regions of higher refractive index, leading to the blooming effect. Since the absorption term (Equation \ref{eq: EnergyBalance}) is dependent on just the absorption aspect of the attenuation, it is expected that the 10.6 $\mu$m laser, based on the values in Figure \ref{fig: 10.6_attenuation_chart}, to be much more affected by thermal blooming, another reason 1.06 $\mu$m is being increasingly used.
+
+    
+
+\section{Code Discussion}
+    I could not get the beam shape profiles done in time, so I can only talk about the calculations done for the atmospheric tranmission and then the oxygen absorptions. All coding was done using Python within the Visual Studio Code environment. Data for the atmospheric attenuation calculations were taken from \cite{mcclatchey1972optical} and then calculated and plotted using a custom script. The example absorption spectrum of the Oxygen A-band was created using a combination of data from the Python-based HITRAN HAPI database and custom calculations using the equations outlined in Section 3. The attempts at beam profiles was being programmed in Julia (the same language I was using for the homework assignments) before being cut for scope reasons.
+
+
+
+\section{Conclusion and Improvements}
+As shown above, there are many factors that play a role in what is considered "absorption" for a laser passing through a gaseous medium. For long distance, high power applications, using the data for different environmental conditions coupled with how thermal blooming is absorption rather than scattering dependent shows a clear favoritism to the more modern solid state 1.06 $\mu$m laser. However, this is not the complete picture, as short lived intermediates through a process known as collision-induced absorption (CIA) can provide additional means of absorption at new wavelengths. One such absorption, the CIA of diatomic oxygen, is around the 1.06 $\mu$m wavelength. Posing new questions into how much that this could affect beam propagation through our oxygen-rich (21\%) atmosphere.
+
+
+
+%%%%%%%%%% If using BibTeX:
+\bibliography{sample}
+
+
+
+\end{document}
